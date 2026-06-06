@@ -1,0 +1,1264 @@
+/* --- Reset & Base Styles --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #fcfbfa; /* Soft off-white luxury background */
+    color: #2b2b2b;
+    line-height: 1.6;
+}
+
+/* --- Navigation Bar --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 8%;
+    background-color: rgba(252, 251, 250, 0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    letter-spacing: 4px;
+    font-weight: 600;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    align-items: center;
+}
+
+.nav-links li {
+    margin-left: 35px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #555;
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover, .nav-links a.active {
+    color: #000;
+}
+
+.btn-nav {
+    background-color: #2b2b2b;
+    color: #fff !important;
+    padding: 10px 20px;
+    font-size: 0.8rem;
+    letter-spacing: 1.5px;
+    transition: background-color 0.3s ease !important;
+}
+
+.btn-nav:hover {
+    background-color: #4a4a4a;
+}
+
+/* =========================================
+   CINEMATIC LUXURY HERO
+========================================= */
+
+.hero {
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 0 8%;
+    background: #111;
+}
+
+/* =========================================
+   Background Slider
+========================================= */
+
+.hero-slider {
+    position: absolute;
+    inset: 0;
+}
+
+.hero-slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: heroSlider 18s infinite;
+    transform: scale(1);
+}
+
+/* Luxury Interior Images */
+.slide-1 {
+    background-image:
+        url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=1800');
+    animation-delay: 0s;
+}
+
+.slide-2 {
+    background-image:
+        url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=1800');
+    animation-delay: 6s;
+}
+
+.slide-3 {
+    background-image:
+        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=1800');
+    animation-delay: 12s;
+}
+
+/* Cross Fade Animation */
+@keyframes heroSlider {
+
+    0% {
+        opacity: 0;
+        transform: scale(1);
+    }
+
+    8% {
+        opacity: 1;
+    }
+
+    30% {
+        opacity: 1;
+        transform: scale(1.05);
+    }
+
+    38% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.08);
+    }
+
+}
+
+/* =========================================
+   Overlay Layers
+========================================= */
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(
+            to right,
+            rgba(0,0,0,0.55),
+            rgba(0,0,0,0.25)
+        );
+    z-index: 2;
+}
+
+/* Ambient Light */
+.hero-light {
+    position: absolute;
+    width: 700px;
+    height: 700px;
+    background: radial-gradient(
+        circle,
+        rgba(255,255,255,0.08),
+        transparent 70%
+    );
+
+    top: -200px;
+    right: -100px;
+
+    animation: floatLight 10s ease-in-out infinite alternate;
+    z-index: 2;
+}
+
+@keyframes floatLight {
+
+    from {
+        transform: translateY(0px);
+    }
+
+    to {
+        transform: translateY(40px);
+    }
+
+}
+
+/* =========================================
+   Luxury Frame
+========================================= */
+
+.hero-frame {
+    position: absolute;
+    inset: 25px;
+    border: 1px solid rgba(255,255,255,0.12);
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* =========================================
+   Hero Content
+========================================= */
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 750px;
+    color: white;
+}
+
+/* Small Editorial Label */
+.hero-label {
+    display: inline-block;
+    margin-bottom: 25px;
+
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+
+    color: rgba(255,255,255,0.75);
+
+    animation: fadeUp 1s ease forwards;
+}
+
+/* Massive Editorial Typography */
+.hero-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(4rem, 8vw, 7.5rem);
+    font-weight: 300;
+    line-height: 0.92;
+    letter-spacing: 1px;
+    margin-bottom: 30px;
+}
+
+/* Accent Last Line */
+.hero-content h1 span {
+    font-style: italic;
+    color: #d9c7b2;
+}
+
+/* Luxury Paragraph */
+.hero-content p {
+    max-width: 540px;
+
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.9;
+
+    color: rgba(255,255,255,0.85);
+
+    margin-bottom: 45px;
+}
+
+/* =========================================
+   Buttons
+========================================= */
+
+.hero-actions {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 200px;
+    height: 56px;
+
+    text-decoration: none;
+
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.78rem;
+
+    transition:
+        all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Primary */
+.btn-primary {
+    background: white;
+    color: black;
+}
+
+/* Secondary */
+.btn-secondary {
+    border: 1px solid rgba(255,255,255,0.4);
+    color: white;
+}
+
+/* Hover */
+.btn-primary:hover,
+.btn-secondary:hover {
+    transform: translateY(-3px);
+}
+
+.btn-primary:hover {
+    background: #f1ece6;
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: white;
+}
+
+/* =========================================
+   Scroll Indicator
+========================================= */
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+}
+
+.scroll-indicator span {
+    display: block;
+    width: 1px;
+    height: 80px;
+    background: rgba(255,255,255,0.5);
+
+    animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+
+    0% {
+        opacity: 0.3;
+        transform: scaleY(0.6);
+    }
+
+    50% {
+        opacity: 1;
+        transform: scaleY(1);
+    }
+
+    100% {
+        opacity: 0.3;
+        transform: scaleY(0.6);
+    }
+
+}
+
+/* =========================================
+   Intro Animation
+========================================= */
+
+.hero-content > * {
+    opacity: 0;
+    transform: translateY(40px);
+    animation: heroReveal 1s forwards;
+}
+
+.hero-content h1 {
+    animation-delay: 0.3s;
+}
+
+.hero-content p {
+    animation-delay: 0.6s;
+}
+
+.hero-actions {
+    animation-delay: 0.9s;
+}
+
+@keyframes heroReveal {
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* =========================================
+   Responsive
+========================================= */
+
+@media (max-width: 992px) {
+
+    .hero {
+        padding: 0 6%;
+    }
+
+    .hero-content h1 {
+        font-size: clamp(3.5rem, 12vw, 6rem);
+    }
+
+}
+
+@media (max-width: 768px) {
+
+    .hero {
+        text-align: left;
+        align-items: center;
+    }
+
+    .hero-content p {
+        font-size: 0.95rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .btn-primary,
+    .btn-secondary {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .hero-frame {
+        inset: 15px;
+    }
+
+    .scroll-indicator {
+        display: none;
+    }
+
+}
+
+/* --- Featured Portfolio Section --- */
+.featured-section {
+    padding: 100px 8%;
+}
+
+.section-header {
+    margin-bottom: 60px;
+}
+
+.section-header span {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #888;
+}
+
+.section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 400;
+    margin-top: 5px;
+}
+
+/* Project Grid layout */
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.project-card {
+    cursor: pointer;
+}
+
+.card-img {
+    height: 500px;
+    background-size: cover;
+    background-position: center;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+    overflow: hidden;
+}
+
+.project-card:hover .card-img {
+    transform: scale(1.02); /* Clean, luxury scale effect */
+}
+
+.card-info {
+    margin-top: 20px;
+}
+
+.card-info h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    margin-bottom: 5px;
+}
+
+.card-info p {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #666;
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+}
+
+/* --- Services Section --- */
+.services-section {
+    padding: 120px 8%;
+    background-color: #f7f5f2;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.service-card {
+    padding: 50px 40px;
+    background: #fff;
+    border: 1px solid rgba(0,0,0,0.05);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.service-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.service-card p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.8;
+}
+
+/* --- About Section --- */
+.about-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 700px;
+}
+
+.about-image {
+    background-image: url('https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&q=80&w=1200');
+    background-size: cover;
+    background-position: center;
+}
+
+.about-content {
+    padding: 100px 10%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.about-content span {
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 0.8rem;
+    color: #777;
+}
+
+.about-content h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 400;
+    margin: 20px 0;
+}
+
+.about-content p {
+    margin-bottom: 25px;
+    color: #555;
+    line-height: 1.9;
+}
+
+.btn-dark {
+    display: inline-block;
+    width: fit-content;
+    text-decoration: none;
+    background: #2b2b2b;
+    color: white;
+    padding: 14px 30px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.8rem;
+    transition: background 0.3s ease;
+}
+
+.btn-dark:hover {
+    background: #444;
+}
+
+/* --- Contact Section --- */
+.contact-section {
+    padding: 120px 8%;
+    background-color: #fcfbfa;
+}
+
+.center {
+    text-align: center;
+}
+
+.contact-form {
+    max-width: 700px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    padding: 18px 20px;
+    border: 1px solid rgba(0,0,0,0.1);
+    background: transparent;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.3s ease;
+}
+
+.contact-form textarea {
+    min-height: 180px;
+    resize: vertical;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #2b2b2b;
+}
+
+.btn-submit {
+    background: #2b2b2b;
+    color: white;
+    border: none;
+    padding: 18px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    transition: background 0.3s ease;
+}
+
+.btn-submit:hover {
+    background: #444;
+}
+
+/* --- Process Section --- */
+.process-section {
+    padding: 120px 8%;
+    background-color: #f7f5f2; /* Matching the soft cream tone */
+}
+
+.process-timeline {
+    max-width: 1000px;
+    margin: 60px auto 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 50px 80px;
+}
+
+.process-step {
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+}
+
+.step-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #a39a92; /* Elegant muted metallic gold/taupe shade */
+    line-height: 1;
+}
+
+.step-content h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 500;
+    margin-bottom: 10px;
+}
+
+.step-content p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* --- Editorial Testimonial --- */
+
+/* --- Fine Art Gallery Slider (Option C) --- */
+.testimonial-gallery-section {
+    padding: 140px 8%;
+    background-color: #fcfbfa;
+}
+
+.gallery-slider-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr; /* Asymmetric split layout */
+    gap: 80px;
+    align-items: center;
+}
+
+/* --- Left Side Typography --- */
+.testimonial-text-side {
+    padding-right: 40px;
+}
+
+.editorial-label {
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #888;
+    display: block;
+    margin-bottom: 25px;
+}
+
+.testimonial-text-side .quote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    line-height: 1.5;
+    color: #222;
+    margin-bottom: 35px;
+}
+
+.testimonial-text-side .author {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    color: #555;
+}
+
+/* --- Right Side Cross-Fade Slider --- */
+.testimonial-image-side {
+    position: relative;
+    width: 100%;
+}
+
+/* Fixed container aspect ratio to prevent layout shifting */
+.slider-frame {
+    position: relative;
+    width: 100%;
+    height: 550px;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.06);
+}
+
+.slide-img {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    animation: luxuryCrossFade 15s infinite ease-in-out;
+}
+
+/* Editorial Images (Wide shot -> Texture -> Macro) */
+.img-1 {
+    background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&q=80&w=800');
+}
+
+.img-2 {
+    background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&q=80&w=800');
+    animation-delay: 5s; /* Starts fading in as the 1st image leaves */
+}
+
+.img-3 {
+    background-image: url('https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&q=80&w=800');
+    animation-delay: 10s; /* Starts fading in last */
+}
+
+/* --- Smooth Cross-Fade Keyframes --- 
+Each image stays fully visible for a chunk of time, then softly blends out.
+*/
+@keyframes luxuryCrossFade {
+    0%, 25% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    33%, 92% {
+        opacity: 0;
+        transform: scale(1.03); /* Subtle luxury drift effect */
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .gallery-slider-container {
+        grid-template-columns: 1fr;
+        gap: 50px;
+    }
+    
+    .testimonial-text-side {
+        padding-right: 0;
+        text-align: center;
+    }
+    
+    .slider-frame {
+        height: 450px;
+    }
+}
+
+@media (max-width: 768px) {
+    .testimonial-gallery-section {
+        padding: 80px 6%;
+    }
+    
+    .testimonial-text-side .quote {
+        font-size: 1.8rem;
+    }
+    
+    .slider-frame {
+        height: 350px;
+    }
+}
+
+/* --- Process Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .process-timeline {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .testimonial-section {
+        padding: 100px 8%;
+    }
+    
+    .testimonial-section .quote {
+        font-size: 1.6rem;
+    }
+}
+
+/* =========================================
+   CINEMATIC SCROLL REVEAL SYSTEM
+========================================= */
+
+/* Initial Hidden State */
+.project-card,
+.service-card,
+.about-content,
+.process-step,
+.testimonial-text-side,
+.slider-frame,
+.contact-form,
+.footer-col {
+    opacity: 0;
+    transform: translateY(80px);
+    transition:
+        opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+}
+
+/* Active Reveal State */
+.active-reveal {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+}
+
+/* Luxury Different Directions */
+.project-card:nth-child(even),
+.process-step:nth-child(even) {
+    transform: translateX(80px);
+}
+
+.project-card:nth-child(odd),
+.process-step:nth-child(odd) {
+    transform: translateX(-80px);
+}
+
+/* About Image Reveal */
+.about-image {
+    opacity: 0;
+    transform: scale(1.08);
+    transition:
+        opacity 1.5s ease,
+        transform 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about-image.active-reveal {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Hero Intro Animation */
+.hero-content {
+    animation: heroReveal 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes heroReveal {
+
+    0% {
+        opacity: 0;
+        transform: translateY(60px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* Luxury Image Hover Drift */
+.card-img {
+    transition:
+        transform 1s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.8s ease;
+}
+
+.project-card:hover .card-img {
+    transform: scale(1.05);
+    filter: brightness(1.03);
+}
+
+/* Refined Service Hover */
+.service-card {
+    transition:
+        transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+        box-shadow 0.6s ease;
+}
+
+.service-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 25px 50px rgba(0,0,0,0.08);
+}
+
+/* Elegant Button Motion */
+.btn-primary,
+.btn-dark,
+.btn-submit,
+.btn-nav {
+    transition:
+        transform 0.4s ease,
+        background-color 0.4s ease,
+        color 0.4s ease;
+}
+
+.btn-primary:hover,
+.btn-dark:hover,
+.btn-submit:hover,
+.btn-nav:hover {
+    transform: translateY(-2px);
+}
+
+/* Smooth Typography Fade */
+.section-header span,
+.section-header h2 {
+    animation: fadeText 1.5s ease;
+}
+
+@keyframes fadeText {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+/* Prevent animation bugs on mobile */
+@media (prefers-reduced-motion: reduce) {
+
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+/* --- Improved Luxury Footer --- */
+.footer {
+    background: #161616; /* Slightly softer dark charcoal */
+    color: #e5e5e5;
+    padding: 100px 8% 50px;
+    font-family: 'Montserrat', sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.6fr 0.8fr 1.4fr; /* Balanced multi-column layout */
+    gap: 60px;
+}
+
+.footer-col h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #fff;
+    margin-bottom: 25px;
+}
+
+/* Brand & Socials Column */
+.brand-col .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.2rem;
+    letter-spacing: 5px;
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 15px;
+}
+
+.footer-tagline {
+    font-size: 0.85rem;
+    color: #999;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.footer-socials a {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    margin-right: 20px;
+    transition: color 0.3s ease;
+}
+
+.footer-socials a:hover {
+    color: #fff;
+}
+
+/* Directory Links Column */
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    text-decoration: none;
+    color: #aaa;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: #fff;
+    padding-left: 5px; /* Subtle high-end interaction click indicator */
+}
+
+/* Studio Details Column */
+.contact-col p {
+    font-size: 0.85rem;
+    color: #aaa;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+}
+
+/* Newsletter Column */
+.newsletter-col p {
+    font-size: 0.85rem;
+    color: #999;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.footer-form {
+    display: flex;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding-bottom: 8px;
+    transition: border-color 0.3s ease;
+}
+
+.footer-form:focus-within {
+    border-color: #fff;
+}
+
+.footer-form input {
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    width: 100%;
+    padding-right: 10px;
+}
+
+.footer-form input::placeholder {
+    color: #666;
+}
+
+.btn-arrow {
+    background: transparent;
+    border: none;
+    color: #aaa;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+
+.btn-arrow:hover {
+    color: #fff;
+    transform: translateX(4px);
+}
+
+/* --- Footer Bottom Meta --- */
+.footer-bottom {
+    max-width: 1200px;
+    margin: 80px auto 0;
+}
+
+.footer-line {
+    width: 100%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.08);
+    margin-bottom: 30px;
+}
+
+.footer-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.footer-meta small {
+    color: #666;
+    letter-spacing: 1px;
+}
+
+.footer-meta a {
+    color: #666;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-meta a:hover {
+    color: #999;
+}
+
+/* --- Footer Responsive Adjustments --- */
+@media (max-width: 992px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 50px;
+    }
+}
+
+@media (max-width: 576px) {
+    .footer {
+        padding: 70px 6% 40px;
+    }
+
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+    
+    .footer-meta {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+}
+
+/* --- Luxury Fade Animation --- */
+.project-card,
+.service-card,
+.about-content,
+.contact-form {
+    animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --- Responsive --- */
+@media (max-width: 992px) {
+
+    .services-grid,
+    .about-section {
+        grid-template-columns: 1fr;
+    }
+
+    .about-image {
+        height: 500px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+
+    .section-header h2,
+    .about-content h2 {
+        font-size: 2rem;
+    }
+
+    .navbar {
+        padding: 20px 6%;
+    }
+
+    .featured-section,
+    .services-section,
+    .contact-section {
+        padding: 80px 6%;
+    }
+
+    .about-content {
+        padding: 70px 8%;
+    }
+
+    .card-img {
+        height: 350px;
+    }
+}
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    .nav-links li:not(:last-child) {
+        display: none; /* Simplifies nav for mobile overview */
+    }
+}
